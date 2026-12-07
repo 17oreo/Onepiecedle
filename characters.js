@@ -43,7 +43,7 @@ const SPOILER_LEVELS = {
   wano:       { type: "arc", label: "Up to Wano",              short: "Wano",       chapter: 1057, note: "Levely → Wano · ch. 1–1057" },
   egghead:    { type: "arc", label: "Up to Egghead",           short: "Egghead",    chapter: 1125, note: "Egghead · ch. 1–1125 / ep. 1155" },
   anime:      { type: "anime", label: "Latest anime episode",  short: "Anime",      chapter: 1150, note: "Up to ep. 1180 (~ch. 1150)" },
-  manga:      { type: "manga", label: "Latest manga chapter",  short: "Manga",      chapter: 1198, note: "Up to ch. 1198" },
+  manga:      { type: "manga", label: "Latest manga chapter",  short: "Manga",      chapter: 1201, note: "Up to ch. 1201" },
 };
 
 // Arcs in story order with their first chapter
@@ -811,7 +811,7 @@ const CHARACTERS = [
     aff: ["Five Elders", "Knights of God", "World Nobles"], fruit: { type: [], name: "" },
     haki: "", bounty: 0, height: null, origin: "Unknown", debut: 1086,
     epithet: "Warrior God of Science and Defense", clue: "Former Supreme Commander of the Knights of God, father of twin red-haired sons." },
-  { name: "Manmayer Gunko", aliases: ["Gunko"], gender: "Female",
+  { name: "Manmayer Gunko", aliases: ["Gunko", "Shuri", "Princess Shuri", "Sully"], gender: "Female",
     aff: ["Knights of God", "World Nobles"], fruit: { type: ["Paramecia"], name: "Aro Aro no Mi" },
     haki: "O", bounty: 0, height: null, origin: "Unknown", debut: 1134,
     epithet: "Knight of God", clue: "An ageless Knight who steers people around with arrow-tipped strips." },
