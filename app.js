@@ -575,6 +575,8 @@
     if (g !== "classic" && !extraGames[g]) return;
     activeGame = g; save("game", g);
     document.querySelectorAll(".game-tab").forEach(b => b.classList.toggle("active", b.dataset.game === g));
+    const tab = document.querySelector(`.game-tab[data-game="${g}"]`);   // keep the chosen tab visible in the scrolling tab bar
+    if (tab && tab.scrollIntoView) tab.scrollIntoView({ inline: "center", block: "nearest" });
     $("classic-view").classList.toggle("hidden", g !== "classic");
     Object.keys(extraGames).forEach(id => $(id + "-view").classList.toggle("hidden", g !== id));
     closeSuggestions();

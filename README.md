@@ -55,3 +55,12 @@ live, because the daily order depends on it.
 
 `bountygame.js`: uses every character with a known bounty above ฿0 at the chosen spoiler level (from `characters.js`
 and `history.js`), so new characters join automatically. Daily runs use a fresh seeded order each day.
+
+## Grid and Speedrun (PokéDoku-style)
+
+`griddata.js` is generated from the One Piece Wiki: which arcs each character appears in (from every chapter's
+character list; flashbacks count, covers and posters don't), how many chapters they appear in (used as "fame"
+for rarity), and tags for captains, Supernovas, Roger/Rocks-era pirates, Mythical and Ancient Zoans, each with
+the chapter it was revealed (for the spoiler filter). `gridgame.js` builds the grids (`makeGrid`) and runs the
+Grid game; `speedgame.js` reuses the same grids for the timed Speedrun. Every grid cell has at least 3 answers,
+except the one hidden hard cell some Speedrun grids get.
