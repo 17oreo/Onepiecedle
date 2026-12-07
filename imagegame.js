@@ -11,7 +11,8 @@ window.makeImageGame = function (cfg) {
   view.innerHTML = `
     <section class="panel jr-panel">
       ${cfg.controlsHTML ? `<div class="ig-controls">${cfg.controlsHTML()}</div>` : ""}
-      <div class="jr-frame" id="${ID}-frame"><img id="${ID}-img" referrerpolicy="no-referrer" alt="Mystery picture" draggable="false"></div>
+      <div class="jr-frame" id="${ID}-frame"><img id="${ID}-img" referrerpolicy="no-referrer" alt="" draggable="false">
+        <button class="ig-img-error hidden" id="${ID}-imgerr">Couldn't load the picture.<br><u>Tap to try again</u></button></div>
       <p class="jr-zoom muted" id="${ID}-zoom"></p>
     </section>
     <section class="panel guess-panel">
@@ -79,11 +80,9 @@ window.makeImageGame = function (cfg) {
     const src = cfg.imgOf(t), puzzle = game.key + "|" + game.target + "|" + src;
     if (img.dataset.puzzle !== puzzle) {
       img.dataset.puzzle = puzzle;
-      img.classList.add("instant", "loading");
-      img.onload = img.onerror = () => { img.classList.remove("loading"); requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove("instant"))); };
       img.style.transformOrigin = `${fx}% ${fy}%`;
       img.style.transform = `scale(${Z[step]})`;
-      img.src = src;
+      loadPicture(src);
     } else {
       img.style.transformOrigin = `${fx}% ${fy}%`;
       img.style.transform = `scale(${Z[step]})`;
@@ -115,6 +114,22 @@ window.makeImageGame = function (cfg) {
     if (!streakHold) A.renderStreak(celebrate, { mode, key: `stats:${ID}:daily` });
     if (cfg.afterRender) cfg.afterRender(view);
   }
+
+  // The wiki's image server sometimes fails a request, so try a few versions of the address before giving up
+  const altUrls = src => [src, src.replace(/\/scale-to-width-down\/\d+$/, ""), src + "?retry=" + Date.now()];
+  function loadPicture(src) {
+    const urls = altUrls(src), err = $("imgerr");
+    let k = 0;
+    err.classList.add("hidden");
+    img.classList.add("instant", "loading");
+    img.onload = () => { img.classList.remove("loading"); requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove("instant"))); };
+    img.onerror = () => {
+      if (++k < urls.length) { setTimeout(() => { img.src = urls[k]; }, 400 * k); return; }
+      err.classList.remove("hidden");      // all attempts failed: show a retry button instead of a blank box
+    };
+    img.src = urls[0];
+  }
+  $("imgerr").onclick = () => loadPicture(cfg.imgOf(byId(game.target)));
 
   // ---------- search ----------
   let list = [], active = -1;
@@ -189,7 +204,7 @@ window.makeImageGame = function (cfg) {
     const t = byId(game.target), n = game.guesses.length;
     A.openModal(`
       <h2>${game.won ? (n === 1 ? "First try!" : "Victory!") : `The ${cfg.noun} was…`}</h2>
-      <div class="jr-end"><img src="${esc(cfg.imgOf(t))}" referrerpolicy="no-referrer" alt=""><div class="nm">${esc(cfg.nameOf(t))}</div>
+      <div class="jr-end"><img src="${esc(cfg.imgOf(t))}" referrerpolicy="no-referrer" alt="" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.replace(/\/scale-to-width-down\/\d+$/,'')}"><div class="nm">${esc(cfg.nameOf(t))}</div>
         <div class="ep">${esc(cfg.endDetail(t))}</div></div>
       <p style="text-align:center">${game.won ? `You got it in <b>${n}</b> guess${n === 1 ? "" : "es"}.` : "Better luck next round!"}</p>
       ${mode === "daily" ? `<p class="muted" style="text-align:center">Next ${cfg.noun} in</p><div class="countdown" id="${ID}-countdown"></div>` : ""}
